@@ -1,13 +1,21 @@
 :root {
   color-scheme: light;
-  --page: #f3f7fd;
+  --page: #faf5f7;
   --paper: #fff;
-  --ink: #122453;
-  --muted: #4e6285;
-  --blue: #164dbc;
-  --hero: #102f77;
-  --line: #dce6f4;
-  --soft: #eaf2ff;
+  --ink: #321c28;
+  --muted: #65515c;
+  --accent: #812343;
+  --hero: #50152b;
+  --line: #eadbe1;
+  --line-strong: #d7b4c2;
+  --soft: #f5e6ec;
+  --tint: #fcf6f8;
+  --focus: #a94468;
+  --hero-highlight: #ffc2d1;
+  --hero-text: #fff0f4;
+  --panel-shadow: 0 4px 16px rgb(80 21 43 / 6%);
+  --pin-shadow: 0 2px 7px rgb(80 21 43 / 34%);
+  --pin-ring: rgb(129 35 67 / 30%);
   font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
 }
 
@@ -36,7 +44,7 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid #2472ed;
+  outline: 3px solid var(--focus);
   outline-offset: 4px;
 }
 
@@ -76,7 +84,7 @@ button {
   width: 34px;
   height: 34px;
   border-radius: 11px;
-  background: var(--blue);
+  background: var(--accent);
 }
 
 .pin {
@@ -97,7 +105,7 @@ button {
 }
 
 .header-link {
-  color: #234880;
+  color: var(--accent);
   font-size: .9375rem;
   font-weight: 700;
   text-decoration: none;
@@ -140,12 +148,12 @@ main {
 
 .hero h1 span {
   display: block;
-  color: #b7d6ff;
+  color: var(--hero-highlight);
 }
 
 .hero-copy p {
   margin: 22px 0 0;
-  color: #edf5ff;
+  color: var(--hero-text);
   font-size: 1rem;
   line-height: 1.65;
   letter-spacing: -.018em;
@@ -154,7 +162,7 @@ main {
 .hero-photo {
   position: absolute;
   inset: 0 0 0 43%;
-  background: #2567aa;
+  background: var(--hero);
 }
 
 .hero-photo img {
@@ -163,12 +171,13 @@ main {
   height: 100%;
   object-fit: cover;
   object-position: center 48%;
+  filter: saturate(.8);
 }
 
 .hero-photo::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, var(--hero), transparent 34%);
+  background: linear-gradient(90deg, var(--hero), rgb(80 21 43 / 10%) 38%, rgb(80 21 43 / 17%));
   content: "";
 }
 
@@ -202,21 +211,21 @@ main {
   min-width: 64px;
   min-height: 44px;
   padding: 7px 16px;
-  border: 1px solid #dbe8fa;
+  border: 1px solid var(--line);
   border-radius: 24px;
-  background: #f5f9ff;
-  color: #19407e;
+  background: var(--tint);
+  color: var(--accent);
   font-weight: 700;
   cursor: pointer;
 }
 
 .region-buttons button:hover {
-  background: #e4efff;
+  background: var(--soft);
 }
 
 .region-buttons button[aria-pressed="true"] {
-  border-color: var(--blue);
-  background: var(--blue);
+  border-color: var(--accent);
+  background: var(--accent);
   color: white;
 }
 
@@ -242,8 +251,8 @@ main {
 .place-count {
   border-radius: 24px;
   padding: 3px 11px;
-  background: #e1ecfe;
-  color: #204987;
+  background: var(--soft);
+  color: var(--accent);
   font-size: .9375rem;
   font-weight: 700;
   white-space: nowrap;
@@ -281,13 +290,13 @@ main {
   border: 1px solid var(--line);
   border-radius: 17px;
   background: var(--paper);
-  box-shadow: 0 4px 16px rgb(27 64 125 / 5%);
+  box-shadow: var(--panel-shadow);
 }
 
 .place-card.is-selected {
-  border-color: var(--blue);
-  background: #f8fbff;
-  box-shadow: inset 0 0 0 1px var(--blue);
+  border-color: var(--accent);
+  background: var(--tint);
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 
 .card-meta,
@@ -309,7 +318,7 @@ main {
   height: 26px;
   place-items: center;
   border-radius: 50%;
-  background: var(--blue);
+  background: var(--accent);
   color: white;
   font-size: .875rem;
   font-weight: 800;
@@ -319,7 +328,7 @@ main {
   padding: 3px 9px;
   border-radius: 7px;
   background: var(--soft);
-  color: #194b9a;
+  color: var(--accent);
   font-size: .875rem;
   font-weight: 700;
 }
@@ -344,14 +353,14 @@ main {
   display: inline-flex;
   align-items: center;
   min-height: 38px;
-  color: var(--blue);
+  color: var(--accent);
   font-size: .875rem;
   font-weight: 700;
   text-underline-offset: 4px;
 }
 
 .place-link:hover {
-  color: #103577;
+  color: var(--hero);
 }
 
 .place-map-button,
@@ -361,7 +370,7 @@ main {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--soft);
-  color: var(--blue);
+  color: var(--accent);
   font-size: .875rem;
   font-weight: 800;
   cursor: pointer;
@@ -369,12 +378,12 @@ main {
 
 .place-map-button:hover,
 .map-overview:hover {
-  border-color: var(--blue);
+  border-color: var(--accent);
 }
 
 .place-map-button[aria-pressed="true"] {
-  border-color: var(--blue);
-  background: var(--blue);
+  border-color: var(--accent);
+  background: var(--accent);
   color: white;
 }
 
@@ -384,7 +393,7 @@ main {
   border: 1px solid var(--line);
   border-radius: 17px;
   background: var(--paper);
-  box-shadow: 0 4px 16px rgb(27 64 125 / 5%);
+  box-shadow: var(--panel-shadow);
 }
 
 .map-heading {
@@ -425,8 +434,8 @@ main {
 
 .position-map {
   background:
-    linear-gradient(#c7d8ef 1px, transparent 1px) center / 32px 32px,
-    linear-gradient(90deg, #c7d8ef 1px, transparent 1px) center / 32px 32px,
+    linear-gradient(var(--line-strong) 1px, transparent 1px) center / 32px 32px,
+    linear-gradient(90deg, var(--line-strong) 1px, transparent 1px) center / 32px 32px,
     var(--soft);
 }
 
@@ -438,9 +447,9 @@ main {
   padding: 0;
   border: 2px solid white;
   border-radius: 50%;
-  background: var(--blue);
+  background: var(--accent);
   color: white;
-  box-shadow: 0 2px 7px #1a428d55;
+  box-shadow: var(--pin-shadow);
   font: 800 1rem / 1 "Malgun Gothic", sans-serif;
   cursor: pointer;
 }
@@ -454,7 +463,7 @@ main {
 .map-marker[aria-pressed="true"] {
   z-index: 1;
   background: var(--hero);
-  box-shadow: 0 0 0 5px #2d70de5c, 0 2px 7px #1a428d55;
+  box-shadow: 0 0 0 5px var(--pin-ring), var(--pin-shadow);
 }
 
 .map-footer:not(:has(p:not([hidden]))) {
@@ -473,7 +482,7 @@ main {
 }
 
 .map-selection {
-  color: var(--blue);
+  color: var(--accent);
   font-weight: 800;
 }
 
@@ -484,7 +493,7 @@ main {
 .places-message {
   margin: 0;
   padding: 32px 18px;
-  border: 1px dashed #bfd2ee;
+  border: 1px dashed var(--line-strong);
   border-radius: 17px;
   background: var(--paper);
   color: var(--muted);
@@ -510,10 +519,6 @@ main {
 @media (max-width: 780px) {
   .results-layout:has(.map-panel:not([hidden])) {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .map-panel {
-    grid-row: 1;
   }
 
   .map-frame {
@@ -564,7 +569,7 @@ main {
   }
 
   .hero-photo::after {
-    background: linear-gradient(180deg, var(--hero), transparent 40%);
+    background: linear-gradient(180deg, var(--hero), rgb(80 21 43 / 12%) 45%);
   }
 
   .region-picker {
