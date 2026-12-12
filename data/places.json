@@ -1,0 +1,89 @@
+{
+  "regions": ["서울", "부산", "강릉", "제주"],
+  "places": [
+    {
+      "region": "서울",
+      "name": "경복궁",
+      "desc": "광화문과 근정전이 있는 조선의 정궁",
+      "kind": "궁궐",
+      "source": "https://korean.visitseoul.net/attractions/%EA%B2%BD%EB%B3%B5%EA%B6%81/KOP000072"
+    },
+    {
+      "region": "서울",
+      "name": "북한산",
+      "desc": "백운대에서 서울을 내려다볼 수 있는 산",
+      "kind": "산",
+      "source": "https://korean.visitseoul.net/area/%EB%B6%81%ED%95%9C%EC%82%B0%EA%B5%AD%EB%A6%BD%EA%B3%B5%EC%9B%90/KOP000369"
+    },
+    {
+      "region": "서울",
+      "name": "국립중앙박물관",
+      "desc": "반가사유상과 고려청자를 만나는 박물관",
+      "kind": "박물관",
+      "source": "https://www.museum.go.kr/MUSEUM/contents/M0201010000.do"
+    },
+    {
+      "region": "서울",
+      "name": "서울숲",
+      "desc": "숲과 호수 주변을 걷기 좋은 도심 공원",
+      "kind": "공원",
+      "source": "https://parks.seoul.go.kr/park/detailView.do?pIdx=5"
+    },
+    {
+      "region": "부산",
+      "name": "해운대해수욕장",
+      "desc": "넓은 백사장이 펼쳐지는 부산의 대표 해변",
+      "kind": "해변",
+      "source": "https://www.visitbusan.net/index.do?lang_cd=ko&menuCd=DOM_000000301001001000&uc_seq=373"
+    },
+    {
+      "region": "부산",
+      "name": "태종대",
+      "desc": "바위 절벽과 등대가 어우러진 영도 해안",
+      "kind": "해안",
+      "source": "https://www.visitbusan.net/kr/index.do?menuCd=DOM_000000201001001000&uc_seq=258"
+    },
+    {
+      "region": "부산",
+      "name": "감천문화마을",
+      "desc": "산비탈에 알록달록한 집과 골목이 이어진 마을",
+      "kind": "마을",
+      "source": "https://www.visitbusan.net/index.do?lang_cd=ko&menuCd=DOM_000000301001001000&uc_seq=365"
+    },
+    {
+      "region": "부산",
+      "name": "해동용궁사",
+      "desc": "기장 바닷가에 자리한 사찰",
+      "kind": "사찰",
+      "source": "https://www.visitbusan.net/KR/index.do?lang_cd=ko&menuCd=DOM_000000201001001000&uc_seq=261"
+    },
+    {
+      "region": "강릉",
+      "name": "경포해변",
+      "desc": "소나무 숲과 백사장이 나란히 펼쳐진 해변",
+      "kind": "해변",
+      "source": "https://access.visitkorea.or.kr/opentour/detail.do?cotId=aecbf04b-0211-4ef4-b8c4-6c4fe8d59700"
+    },
+    {
+      "region": "강릉",
+      "name": "오죽헌",
+      "desc": "율곡 이이가 태어난 조선시대 한옥",
+      "kind": "한옥",
+      "source": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=679100b3-4c51-452c-8ca1-ee196477cce1"
+    },
+    {
+      "region": "강릉",
+      "name": "강릉 선교장",
+      "desc": "연못과 활래정이 있는 조선시대 고택",
+      "kind": "한옥",
+      "source": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=c34935ed-c697-4483-b150-fc20f1f32493"
+    },
+    {
+      "region": "강릉",
+      "name": "정동진해변",
+      "desc": "기차역 가까이에서 해돋이를 보는 해변",
+      "kind": "해변",
+      "source": "https://access.visitkorea.or.kr/ms/detail.do?cotId=60b3ac94-f4ac-44ca-a6f5-213db72833cb"
+    }
+  ]
+}
