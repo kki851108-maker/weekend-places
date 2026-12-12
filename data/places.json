@@ -1,5 +1,5 @@
 {
-  "regions": ["서울", "부산", "강릉", "제주"],
+  "regions": ["서울", "부산", "강릉", "성남", "제주"],
   "places": [
     {
       "region": "서울",
@@ -96,6 +96,38 @@
       "kind": "해변",
       "location": { "lat": 37.69739, "lng": 129.02722 },
       "source": "https://access.visitkorea.or.kr/ms/detail.do?cotId=60b3ac94-f4ac-44ca-a6f5-213db72833cb"
+    },
+    {
+      "region": "성남",
+      "name": "분당중앙공원",
+      "desc": "연못과 옛 가옥이 있는 도심 공원",
+      "kind": "공원",
+      "location": { "lat": 37.37706, "lng": 127.12442 },
+      "source": "https://www.kctg.or.kr/tour/touristSiteView.do?tourist_cd=TOURIST_ID00010845"
+    },
+    {
+      "region": "성남",
+      "name": "율동공원",
+      "desc": "호숫가 산책로와 잔디광장이 있는 공원",
+      "kind": "공원",
+      "location": { "lat": 37.37656, "lng": 127.15242 },
+      "source": "https://access.visitkorea.or.kr/ms/detail.do?cotId=0a6912a2-2a7a-4725-a063-b0b2a05dc934"
+    },
+    {
+      "region": "성남",
+      "name": "판교박물관",
+      "desc": "백제와 고구려 고분을 볼 수 있는 박물관",
+      "kind": "박물관",
+      "location": { "lat": 37.400925, "lng": 127.095584 },
+      "source": "https://museum.seongnam.go.kr/pangyo/contents/content.do?cIdx=57&fboard=board_faq"
+    },
+    {
+      "region": "성남",
+      "name": "한국잡월드",
+      "desc": "다양한 직업을 직접 체험하는 공간",
+      "kind": "체험관",
+      "location": { "lat": 37.378495, "lng": 127.106394 },
+      "source": "https://access.visitkorea.or.kr/ms/detail.do?cotId=3d11c1f8-ee27-4c5e-9f60-000384bc3f5c"
     }
   ]
 }
