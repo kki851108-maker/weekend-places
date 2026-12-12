@@ -249,6 +249,15 @@ main {
   white-space: nowrap;
 }
 
+.results-layout {
+  display: grid;
+  gap: 18px;
+}
+
+.results-layout:has(.map-panel:not([hidden])) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
 .place-list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -258,17 +267,52 @@ main {
   list-style: none;
 }
 
+.results-layout:has(.map-panel:not([hidden])) .place-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .place-card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  min-height: 205px;
+  min-height: 198px;
   height: 100%;
   padding: 19px 18px 15px;
   border: 1px solid var(--line);
   border-radius: 17px;
   background: var(--paper);
   box-shadow: 0 4px 16px rgb(27 64 125 / 5%);
+}
+
+.place-card.is-selected {
+  border-color: var(--blue);
+  background: #f8fbff;
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+
+.card-meta,
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.card-actions {
+  gap: 2px 11px;
+  margin-top: auto;
+}
+
+.place-number {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--blue);
+  color: white;
+  font-size: .875rem;
+  font-weight: 800;
 }
 
 .place-kind {
@@ -299,16 +343,142 @@ main {
 .place-link {
   display: inline-flex;
   align-items: center;
-  min-height: 34px;
-  margin-top: auto;
-  color: #164da7;
-  font-size: .9375rem;
+  min-height: 38px;
+  color: var(--blue);
+  font-size: .875rem;
   font-weight: 700;
   text-underline-offset: 4px;
 }
 
 .place-link:hover {
   color: #103577;
+}
+
+.place-map-button,
+.map-overview {
+  min-height: 38px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--soft);
+  color: var(--blue);
+  font-size: .875rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.place-map-button:hover,
+.map-overview:hover {
+  border-color: var(--blue);
+}
+
+.place-map-button[aria-pressed="true"] {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: white;
+}
+
+.map-panel {
+  align-self: start;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--paper);
+  box-shadow: 0 4px 16px rgb(27 64 125 / 5%);
+}
+
+.map-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 58px;
+  padding: 8px 15px;
+}
+
+.map-heading h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+  letter-spacing: -.035em;
+}
+
+.map-frame {
+  position: relative;
+  min-height: 344px;
+  background: var(--soft);
+  border-top: 1px solid var(--line);
+}
+
+.map-frame > .map-surface,
+.map-frame > .position-map {
+  position: absolute;
+  inset: 0;
+}
+
+.map-surface {
+  visibility: hidden;
+}
+
+.map-surface.is-ready {
+  visibility: visible;
+}
+
+.position-map {
+  background:
+    linear-gradient(#c7d8ef 1px, transparent 1px) center / 32px 32px,
+    linear-gradient(90deg, #c7d8ef 1px, transparent 1px) center / 32px 32px,
+    var(--soft);
+}
+
+.map-marker {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  padding: 0;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: var(--blue);
+  color: white;
+  box-shadow: 0 2px 7px #1a428d55;
+  font: 800 1rem / 1 "Malgun Gothic", sans-serif;
+  cursor: pointer;
+}
+
+.position-map .map-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.map-marker:hover,
+.map-marker[aria-pressed="true"] {
+  z-index: 1;
+  background: var(--hero);
+  box-shadow: 0 0 0 5px #2d70de5c, 0 2px 7px #1a428d55;
+}
+
+.map-footer:not(:has(p:not([hidden]))) {
+  display: none;
+}
+
+.map-footer {
+  padding: 9px 15px;
+  border-top: 1px solid var(--line);
+}
+
+.map-selection,
+.map-note {
+  margin: 0;
+  font-size: .875rem;
+}
+
+.map-selection {
+  color: var(--blue);
+  font-weight: 800;
+}
+
+.map-note {
+  color: var(--muted);
 }
 
 .places-message {
@@ -334,6 +504,20 @@ main {
 @media (max-width: 880px) {
   .place-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .results-layout:has(.map-panel:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .map-panel {
+    grid-row: 1;
+  }
+
+  .map-frame {
+    min-height: 290px;
   }
 }
 
@@ -400,7 +584,8 @@ main {
 }
 
 @media (max-width: 420px) {
-  .place-list {
+  .place-list,
+  .results-layout:has(.map-panel:not([hidden])) .place-list {
     grid-template-columns: 1fr;
   }
 

@@ -8,6 +8,7 @@ const placeCount = document.querySelector("#place-count");
 const placesMessage = document.querySelector("#places-message");
 const placeList = document.querySelector("#place-list");
 const cardTemplate = document.querySelector("#place-card");
+const placeMap = new PlaceMap((index) => selectPlace(index, false));
 
 async function loadPlaces() {
   // Browsers restrict fetch() when index.html is opened from disk.
@@ -23,8 +24,18 @@ async function loadPlaces() {
   return response.json();
 }
 
-function createCard(place) {
+function createCard(place, index) {
   const card = cardTemplate.content.cloneNode(true);
+  const number = card.querySelector(".place-number");
+  const mapButton = card.querySelector(".place-map-button");
+  const mapped = hasCoordinates(place);
+  number.hidden = !mapped;
+  number.textContent = String(index + 1);
+  mapButton.hidden = !mapped;
+  mapButton.dataset.placeIndex = index;
+  mapButton.setAttribute("aria-label", place.name + " 지도에서 보기");
+  mapButton.setAttribute("aria-pressed", "false");
+  mapButton.addEventListener("click", () => selectPlace(index, true));
   card.querySelector(".place-kind").textContent = place.kind;
   card.querySelector("h3").textContent = place.name;
   card.querySelector("p").textContent = place.desc;
@@ -48,6 +59,27 @@ function createCard(place) {
   return card;
 }
 
+function selectPlace(index, fromCard) {
+  const activeButton = placeList.querySelector('[data-place-index="' + index + '"]');
+  if (!activeButton) {
+    return;
+  }
+
+  for (const button of placeList.querySelectorAll(".place-map-button")) {
+    const active = button === activeButton;
+    button.setAttribute("aria-pressed", String(active));
+    button.closest(".place-card").classList.toggle("is-selected", active);
+  }
+
+  placeMap.select(index, fromCard);
+
+  if (fromCard) {
+    placeMap.panel.scrollIntoView({ block: "nearest" });
+  } else {
+    activeButton.closest(".place-card").scrollIntoView({ block: "nearest" });
+  }
+}
+
 function showRegion(region, places) {
   const matches = places.filter((place) => place.region === region);
   for (const button of regionButtons.children) {
@@ -60,6 +92,7 @@ function showRegion(region, places) {
   placesMessage.textContent = region + "에 등록된 장소가 아직 없어요.";
   placesMessage.hidden = matches.length > 0;
   placeList.replaceChildren(...matches.map(createCard));
+  placeMap.showRegion(region, matches);
 
   resultsAnnouncement.textContent = matches.length > 0
     ? region + " 장소 " + matches.length + "곳"
