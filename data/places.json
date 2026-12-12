@@ -128,6 +128,46 @@
       "kind": "체험관",
       "location": { "lat": 37.378495, "lng": 127.106394 },
       "source": "https://access.visitkorea.or.kr/ms/detail.do?cotId=3d11c1f8-ee27-4c5e-9f60-000384bc3f5c"
+    },
+    {
+      "region": "제주",
+      "name": "한라산",
+      "desc": "백록담 분화구가 있는 제주의 산",
+      "kind": "산",
+      "location": { "lat": 33.36167, "lng": 126.52917 },
+      "source": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500685&menuId=DOM_000001718000000000"
+    },
+    {
+      "region": "제주",
+      "name": "성산일출봉",
+      "desc": "바다 위로 솟은 분화구와 일출이 유명한 곳",
+      "kind": "오름",
+      "location": { "lat": 33.4589, "lng": 126.9408 },
+      "source": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500349&menuId=DOM_000001817000000002"
+    },
+    {
+      "region": "제주",
+      "name": "협재해수욕장",
+      "desc": "비양도를 바라보는 에메랄드빛 해변",
+      "kind": "해변",
+      "location": { "lat": 33.39248, "lng": 126.23899 },
+      "source": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500697&menuId=DOM_000001703010008000"
+    },
+    {
+      "region": "제주",
+      "name": "천지연폭포",
+      "desc": "난대림 사이로 물줄기가 떨어지는 폭포",
+      "kind": "폭포",
+      "location": { "lat": 33.246944, "lng": 126.554417 },
+      "source": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500618&menuId=DOM_000001718000000000"
+    },
+    {
+      "region": "제주",
+      "name": "국립제주박물관",
+      "desc": "제주의 역사와 문화를 만나는 박물관",
+      "kind": "박물관",
+      "location": { "lat": 33.513797, "lng": 126.54791 },
+      "source": "https://jeju.museum.go.kr/html/kr/sub01/sub01_0101.html"
     }
   ]
 }
