@@ -1,21 +1,23 @@
 :root {
   color-scheme: light;
-  --page: #faf5f7;
+  --page: #f5f6ef;
   --paper: #fff;
-  --ink: #321c28;
-  --muted: #65515c;
-  --accent: #812343;
-  --hero: #50152b;
-  --line: #eadbe1;
-  --line-strong: #d7b4c2;
-  --soft: #f5e6ec;
-  --tint: #fcf6f8;
-  --focus: #a94468;
-  --hero-highlight: #ffc2d1;
-  --hero-text: #fff0f4;
-  --panel-shadow: 0 4px 16px rgb(80 21 43 / 6%);
-  --pin-shadow: 0 2px 7px rgb(80 21 43 / 34%);
-  --pin-ring: rgb(129 35 67 / 30%);
+  --ink: #272f1e;
+  --muted: #535d45;
+  --accent-rgb: 85 99 59;
+  --accent: rgb(var(--accent-rgb));
+  --hero-rgb: 54 62 38;
+  --hero: rgb(var(--hero-rgb));
+  --line: #e1e5d4;
+  --line-strong: #bec6a8;
+  --soft: #ebeedf;
+  --tint: #f8f8f1;
+  --focus: #697646;
+  --hero-highlight: #dce2ae;
+  --hero-text: #f3f4e8;
+  --panel-shadow: 0 4px 16px rgb(var(--hero-rgb) / 6%);
+  --pin-shadow: 0 2px 7px rgb(var(--hero-rgb) / 34%);
+  --pin-ring: rgb(var(--accent-rgb) / 30%);
   font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
 }
 
@@ -177,7 +179,7 @@ main {
 .hero-photo::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, var(--hero), rgb(80 21 43 / 10%) 38%, rgb(80 21 43 / 17%));
+  background: linear-gradient(90deg, var(--hero), rgb(var(--hero-rgb) / 10%) 38%, rgb(var(--hero-rgb) / 17%));
   content: "";
 }
 
@@ -569,7 +571,7 @@ main {
   }
 
   .hero-photo::after {
-    background: linear-gradient(180deg, var(--hero), rgb(80 21 43 / 12%) 45%);
+    background: linear-gradient(180deg, var(--hero), rgb(var(--hero-rgb) / 12%) 45%);
   }
 
   .region-picker {
